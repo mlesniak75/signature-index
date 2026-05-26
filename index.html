@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signature Index — Exact State-Signature Query Engine</title>
+  <meta name="description" content="Signature Index is a deterministic exact state-signature query engine for complex finite-state data spaces: exact, threshold, near-miss, broad-to-exact, segment-conditioned and outcome-count queries." />
+  <meta property="og:title" content="Signature Index — Exact State-Signature Query Engine" />
+  <meta property="og:description" content="A deterministic engine for fast, verifiable state-signature queries over industrial and operational data." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="logo" href="#top">Signature Index</a>
+      <div class="nav-links">
+        <a href="#engine">Engine</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#industrial">Industrial fit</a>
+        <a href="#downloads">Downloads</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Deterministic exact query engine</p>
+        <h1>Exact state-signature queries over complex finite-state data.</h1>
+        <p class="lead">
+          Signature Index turns structured operational data into a finite state-signature query problem.
+          It is designed for fast, verifiable exact, threshold, near-miss, drilldown, segment-conditioned
+          and outcome-count questions.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="assets/SI_State_Signature_Engine_Deck_v1.pdf">Download technical deck</a>
+          <a class="button secondary" href="#benchmark">See benchmark</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Signature Index core summary">
+        <div class="card-row">
+          <span>Core role</span>
+          <strong>Exact query layer</strong>
+        </div>
+        <div class="card-row">
+          <span>Answer type</span>
+          <strong>Counts, matches, near-misses, outcomes</strong>
+        </div>
+        <div class="card-row">
+          <span>Primary fit</span>
+          <strong>Rich repeated state-signature workloads</strong>
+        </div>
+        <div class="card-row">
+          <span>Not a</span>
+          <strong>Prediction model or database replacement</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="engine">
+      <div class="section-heading">
+        <p class="eyebrow">What it is</p>
+        <h2>A specialized engine for asking exact questions about states.</h2>
+      </div>
+      <div class="two-col">
+        <div>
+          <p>
+            Many industrial, operational and research systems do not only need storage, dashboards or prediction.
+            They also need fast memory over complex situations: whether a state has appeared before, what was close
+            to it, where it occurred and what outcomes followed.
+          </p>
+          <p>
+            Signature Index is built for that layer. It does not decide which domain question is important.
+            It makes large families of exact state-signature questions practical once the domain is translated into
+            objects, states, signatures, segments and measurable outcomes.
+          </p>
+        </div>
+        <div class="diagram">
+          <div>Domain data</div>
+          <span>→</span>
+          <div>Finite states</div>
+          <span>→</span>
+          <div>SI engine</div>
+          <span>→</span>
+          <div>Exact answers</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted">
+      <div class="container">
+        <div class="section-heading narrow">
+          <p class="eyebrow">Query families</p>
+          <h2>Designed for rich repeated workloads.</h2>
+        </div>
+        <div class="grid cards">
+          <article class="card">
+            <h3>Exact match</h3>
+            <p>How many objects matched this exact state signature?</p>
+          </article>
+          <article class="card">
+            <h3>Threshold / roll-up</h3>
+            <p>How many matched a broader state condition?</p>
+          </article>
+          <article class="card">
+            <h3>Near-miss</h3>
+            <p>Which states are close to the selected signature, and what happened next?</p>
+          </article>
+          <article class="card">
+            <h3>Broad-to-exact</h3>
+            <p>Which exact sub-states sit inside a broad alert or condition?</p>
+          </article>
+          <article class="card">
+            <h3>Segment-conditioned</h3>
+            <p>How does this signature behave by line, asset, site, shift, model or region?</p>
+          </article>
+          <article class="card">
+            <h3>Multi-outcome counts</h3>
+            <p>What were the counts for failure, defect, latency, alert, cost or other outcomes?</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="benchmark">
+      <div class="section-heading">
+        <p class="eyebrow">100M-event benchmark</p>
+        <h2>Public ClickBench workload: 500,000 hidden state-signature queries.</h2>
+        <p>
+          The benchmark tested Signature Index as a deterministic exact state-signature query engine.
+          It did not test prediction, anomaly detection or model accuracy.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat"><span>Rows / events</span><strong>99,997,497</strong></div>
+        <div class="stat"><span>Total queries</span><strong>500,000</strong></div>
+        <div class="stat"><span>Query families</span><strong>5</strong></div>
+        <div class="stat"><span>Correctness mismatches</span><strong>0</strong></div>
+        <div class="stat"><span>Build time</span><strong>~19.7 min</strong></div>
+        <div class="stat"><span>Peak RSS</span><strong>~2.42 GB</strong></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Query family</th>
+              <th>SI time / 100k queries</th>
+              <th>Interpretation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Exact</td>
+              <td>~0.011 s</td>
+              <td>Exact state-signature lookup</td>
+            </tr>
+            <tr>
+              <td>Segment-conditioned</td>
+              <td>~0.011 s</td>
+              <td>Signature behavior within a segment</td>
+            </tr>
+            <tr>
+              <td>Threshold / roll-up</td>
+              <td>~0.056 s</td>
+              <td>Broader state-condition queries</td>
+            </tr>
+            <tr>
+              <td>Near-miss L1</td>
+              <td>~0.809 s</td>
+              <td>Close state-signature neighborhoods</td>
+            </tr>
+            <tr>
+              <td>Broad-to-exact</td>
+              <td>~0.012 s</td>
+              <td>Exact sub-states under a broad condition</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note">
+        The benchmark represents a large repeated query workload over a public clickstream dataset.
+        Its purpose is to isolate engine behavior: exact correctness first, query serving speed second.
+      </p>
+    </section>
+
+    <section class="section muted" id="industrial">
+      <div class="container">
+        <div class="section-heading narrow">
+          <p class="eyebrow">Industrial fit</p>
+          <h2>Where the engine is naturally useful.</h2>
+          <p>
+            Signature Index is strongest where the problem can be expressed as finite objects, multi-level states,
+            composed signatures, segments and measurable outcomes.
+          </p>
+        </div>
+        <div class="grid cards industrial-cards">
+          <article class="card">
+            <h3>Asset performance management</h3>
+            <p>Exact and near-miss memory over asset states, alarms, conditions and historical outcomes.</p>
+          </article>
+          <article class="card">
+            <h3>Predictive maintenance support</h3>
+            <p>A deterministic evidence layer underneath predictive or diagnostic systems.</p>
+          </article>
+          <article class="card">
+            <h3>Manufacturing quality</h3>
+            <p>Drilldown from broad defect classes to exact process-state signatures.</p>
+          </article>
+          <article class="card">
+            <h3>Process-state exploration</h3>
+            <p>Fast queries over thresholds, operating regimes, recipes, units, sites and outcomes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-heading narrow">
+        <p class="eyebrow">Boundaries</p>
+        <h2>What Signature Index does not claim.</h2>
+      </div>
+      <ul class="boundary-list">
+        <li>It is not a general replacement for databases, SQL engines, dataframes or historians.</li>
+        <li>It is not an end-to-end anomaly detector, predictive model or autonomous decision system.</li>
+        <li>It does not decide which domain question is important; it serves exact query families once defined.</li>
+        <li>It is intended as a specialized engine underneath diagnostic, monitoring, research or planning products.</li>
+      </ul>
+    </section>
+
+    <section class="section cta" id="downloads">
+      <div class="container cta-inner">
+        <div>
+          <p class="eyebrow">Materials</p>
+          <h2>Download the short technical materials.</h2>
+          <p>
+            The public materials describe the engine, benchmark scope and results. They do not disclose implementation details, source code or proprietary mathematical internals.
+          </p>
+        </div>
+        <div class="download-actions">
+          <a class="button primary" href="assets/SI_State_Signature_Engine_Deck_v1.pdf">Technical deck</a>
+          <a class="button secondary" href="assets/SI_ClickBench_100M_Event_Benchmark_Summary.pdf">100M benchmark summary</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Signature Index</span>
+      <span>Exact state-signature query engine</span>
+    </div>
+  </footer>
+</body>
+</html>
