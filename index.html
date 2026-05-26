@@ -147,34 +147,40 @@
           <thead>
             <tr>
               <th>Query family</th>
-              <th>SI time / 100k queries</th>
+              <th>SI speedup vs named baseline</th>
+              <th>SI speedup vs reference</th>
               <th>Interpretation</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Exact</td>
-              <td>~0.011 s</td>
+              <td><strong>~439,441×</strong></td>
+              <td>~704,270×</td>
               <td>Exact state-signature lookup</td>
             </tr>
             <tr>
               <td>Segment-conditioned</td>
-              <td>~0.011 s</td>
+              <td><strong>~372,104×</strong></td>
+              <td>~624,308×</td>
               <td>Signature behavior within a segment</td>
             </tr>
             <tr>
               <td>Threshold / roll-up</td>
-              <td>~0.056 s</td>
+              <td><strong>~95.2×</strong></td>
+              <td>~65.4×</td>
               <td>Broader state-condition queries</td>
             </tr>
             <tr>
               <td>Near-miss L1</td>
-              <td>~0.809 s</td>
+              <td><strong>~21.4×</strong></td>
+              <td>~98.2×</td>
               <td>Close state-signature neighborhoods</td>
             </tr>
             <tr>
               <td>Broad-to-exact</td>
-              <td>~0.012 s</td>
+              <td><strong>~591.8×</strong></td>
+              <td>~4,672×</td>
               <td>Exact sub-states under a broad condition</td>
             </tr>
           </tbody>
@@ -183,7 +189,8 @@
 
       <p class="note">
         The benchmark represents a large repeated query workload over a public clickstream dataset.
-        Its purpose is to isolate engine behavior: exact correctness first, query serving speed second.
+        Speedups are shown against the fastest named baseline used for each query family and against the reference-check path.
+        Exact correctness was required first: 0 mismatches across 500,000 queries.
       </p>
     </section>
 
