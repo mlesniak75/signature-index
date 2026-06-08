@@ -2,6 +2,15 @@
 
 Static GitHub Pages landing page for Signature Index.
 
+This version adds links to the public v1.0 technical report and reference artifact, plus a HEP-style validation section summarizing the repeated selection/query results from the published report.
+
+## Public links
+
+- Landing page: `https://mlesniak75.github.io/signature-index/`
+- Zenodo report / DOI: `https://zenodo.org/records/20584373`
+- DOI: `10.5281/zenodo.20584373`
+- GitHub reference artifact: `https://github.com/mlesniak75/signature-index-artifact`
+
 ## Files
 
 - `index.html` — landing page content
@@ -11,16 +20,16 @@ Static GitHub Pages landing page for Signature Index.
 
 ## Deploy on GitHub Pages
 
-1. Create or open the `signature-index` repository.
+1. Open the `signature-index` repository.
 2. Upload/replace the files in the repository root:
    - `index.html`
    - `style.css`
    - `assets/`
    - `.nojekyll` if visible
-3. Go to `Settings → Pages`.
+3. Go to `Settings → Pages` if GitHub Pages is not already enabled.
 4. Set source to `Deploy from a branch`, branch `main`, folder `/root`.
 5. Save and wait for GitHub Pages to publish.
 
-The public page will be available at:
+The public page is available at:
 
-`https://YOUR-LOGIN.github.io/signature-index/`
+`https://mlesniak75.github.io/signature-index/`

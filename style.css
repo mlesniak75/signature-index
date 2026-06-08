@@ -252,3 +252,25 @@ tr:last-child td { border-bottom: 0; }
   .hero { padding-top: 64px; }
   .footer-inner { flex-direction: column; }
 }
+
+.evidence-note {
+  margin-top: 24px;
+  align-items: stretch;
+}
+.evidence-note > div {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 24px;
+}
+.inline-actions {
+  margin-top: 26px;
+  justify-content: flex-start;
+}
+.muted-link {
+  color: var(--muted);
+  border-bottom-color: rgba(93, 104, 120, .35);
+}
+@media (min-width: 981px) {
+  .evidence-grid { grid-template-columns: repeat(4, 1fr); }
+}

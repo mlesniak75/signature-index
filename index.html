@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Signature Index — Exact State-Signature Query Engine</title>
-  <meta name="description" content="Signature Index is a deterministic exact state-signature query engine for complex finite-state data spaces: exact, threshold, near-miss, broad-to-exact, segment-conditioned and outcome-count queries." />
+  <meta name="description" content="Signature Index is a deterministic exact state-signature query engine for complex finite-state data spaces, with public technical report, reference artifact, ClickBench and HEP-style validation materials." />
   <meta property="og:title" content="Signature Index — Exact State-Signature Query Engine" />
   <meta property="og:description" content="A deterministic engine for fast, verifiable state-signature queries over industrial, operational, AI infrastructure and research data." />
   <meta property="og:type" content="website" />
@@ -17,6 +17,7 @@
       <div class="nav-links">
         <a href="#engine">Engine</a>
         <a href="#benchmark">Benchmark</a>
+        <a href="#hep">HEP</a>
         <a href="#evidence">Evidence</a>
         <a href="#evaluation">Evaluation</a>
         <a href="#downloads">Downloads</a>
@@ -35,7 +36,8 @@
           and outcome-count questions.
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="assets/SI_State_Signature_Engine_Deck_v1.pdf">Download technical deck</a>
+          <a class="button primary" href="https://zenodo.org/records/20584373" target="_blank" rel="noopener">Open technical report</a>
+          <a class="button secondary" href="https://github.com/mlesniak75/signature-index-artifact" target="_blank" rel="noopener">Reference artifact</a>
           <a class="button secondary" href="#evidence">See evidence</a>
         </div>
       </div>
@@ -139,7 +141,7 @@
         <div class="stat"><span>Total queries</span><strong>500,000</strong></div>
         <div class="stat"><span>Query families</span><strong>5</strong></div>
         <div class="stat"><span>Correctness mismatches</span><strong>0</strong></div>
-        <div class="stat"><span>Build time (AirMac M4, 24GB)</span><strong>~19.7 min</strong></div>
+        <div class="stat"><span>Build time</span><strong>~19.7 min</strong></div>
         <div class="stat"><span>Peak RSS</span><strong>~2.42 GB</strong></div>
       </div>
 
@@ -195,6 +197,54 @@
       </p>
     </section>
 
+
+    <section class="section container" id="hep">
+      <div class="section-heading">
+        <p class="eyebrow">HEP / scientific data validation</p>
+        <h2>Repeated selection and region queries over HEP-style event data.</h2>
+        <p>
+          The public technical report includes a HEP-oriented validation pass focused on repeated exact selection,
+          region, cut-grid, neighborhood and segment-conditioned count workloads. The purpose is not to replace
+          ROOT, RDataFrame or experiment-specific analysis frameworks. The purpose is to test whether an observed-support
+          memory layer can accelerate repeated query families once event-level data have been translated into finite
+          signatures.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat"><span>Correctness mismatches</span><strong>0</strong></div>
+        <div class="stat"><span>Canonical Z-region vs repeated scan</span><strong>~652.6×</strong></div>
+        <div class="stat"><span>Segment-conditioned vs repeated scan</span><strong>~2,136×</strong></div>
+        <div class="stat"><span>Calibrated break-even</span><strong>~1.12 queries</strong></div>
+        <div class="stat"><span>100M-event scenario, 100 queries</span><strong>~89×</strong></div>
+        <div class="stat"><span>1B-event scenario, 1,000 queries</span><strong>~892×</strong></div>
+      </div>
+
+      <div class="two-col evidence-note">
+        <div>
+          <h3>What was tested</h3>
+          <p>
+            The HEP validation emphasizes query families that naturally recur during exploratory analysis: region selections,
+            mass-bucket scans, cut-grid families, near-neighborhood counts and segment-conditioned selections. Results in the
+            report distinguish measured validation summaries from calibrated scaling and break-even estimates.
+          </p>
+        </div>
+        <div>
+          <h3>How to read the results</h3>
+          <p>
+            SI is strongest when many related queries are asked repeatedly over the same observed support. Narrow pre-aggregates
+            can still win for a single fixed aggregate. The HEP result should be read as evidence for a complementary repeated-query
+            layer, not as a claim to replace established HEP analysis stacks.
+          </p>
+        </div>
+      </div>
+
+      <div class="download-actions inline-actions">
+        <a class="button primary" href="https://zenodo.org/records/20584373" target="_blank" rel="noopener">Open report on Zenodo</a>
+        <a class="button secondary" href="https://github.com/mlesniak75/signature-index-artifact" target="_blank" rel="noopener">Open reference artifact</a>
+      </div>
+    </section>
+
     <section class="section muted" id="evidence">
       <div class="container">
         <div class="section-heading">
@@ -233,6 +283,19 @@
             <a class="text-link" href="assets/SI_AI_Infrastructure_Risk_Memory_Deck.pdf">Open AI infrastructure deck →</a>
           </article>
 
+          <article class="evidence-card highlight">
+            <p class="tag">HEP / research data</p>
+            <h3>HEP-style repeated selection workload</h3>
+            <p>Scientific event-level validation for repeated exact selections, region queries, cut-grid families, neighborhood counts and segment-conditioned queries.</p>
+            <ul>
+              <li><strong>0</strong> correctness mismatches</li>
+              <li><strong>~652.6×</strong> canonical Z-region selection vs repeated scan</li>
+              <li><strong>~2,136×</strong> segment-conditioned family count vs repeated scan</li>
+              <li>Calibrated scaling estimates up to <strong>~892×</strong> in repeated-query scenarios</li>
+            </ul>
+            <a class="text-link" href="https://zenodo.org/records/20584373" target="_blank" rel="noopener">Open technical report →</a>
+          </article>
+
           <article class="evidence-card">
             <p class="tag">Quant research</p>
             <h3>financial-state state-query memory</h3>
@@ -243,7 +306,7 @@
               <li><strong>0</strong> mismatches in internal checks</li>
               <li>Build-inclusive break-even within normal exploratory query counts</li>
             </ul>
-      
+            <span class="text-link muted-link">Internal case material available on request</span>
           </article>
         </div>
       </div>
@@ -284,8 +347,8 @@
           <p class="eyebrow">Private evaluation without disclosure</p>
           <h2>SI can be evaluated as a controlled black-box engine.</h2>
           <p>
-            A practical evaluation does not require exposing SI source code, mathematical internals, pseudocode or index structure.
-            The test can be scoped around an agreed state-signature workload and validated by reference counts, hidden answer keys or agreed audit outputs.
+            A practical evaluation can be scoped around an agreed state-signature workload and validated by reference counts, hidden answer keys or agreed audit outputs.
+            The public artifact includes a semantic reference implementation; private evaluations can use domain-oriented evaluation harnesses without exposing proprietary internals.
           </p>
         </div>
 
@@ -332,7 +395,8 @@
         <li>It is not an end-to-end anomaly detector, predictive model or autonomous decision system.</li>
         <li>It does not decide which domain question is important; it serves exact query families once defined.</li>
         <li>It is intended as a specialized engine underneath diagnostic, monitoring, research or planning products.</li>
-        <li>The public materials do not disclose implementation details, source code, pseudocode, index structure or proprietary mathematical internals.</li>
+        <li>The public repository contains a semantic reference implementation, not a production-optimized or domain-specific engine.</li>
+        <li>The public materials do not disclose proprietary mathematical internals or private optimized evaluation harnesses.</li>
       </ul>
     </section>
 
@@ -342,11 +406,12 @@
           <p class="eyebrow">Materials</p>
           <h2>Download the short technical materials.</h2>
           <p>
-            The public materials describe the engine, benchmark scope and results. They do not disclose implementation details, source code or proprietary mathematical internals.
+            The public materials include the technical report, reference artifact, benchmark summaries and domain-oriented evidence. The public code is a semantic reference implementation, not a production-optimized engine.
           </p>
         </div>
         <div class="download-actions">
-          <a class="button primary" href="assets/SI_State_Signature_Engine_Deck_v1.pdf">Technical deck</a>
+          <a class="button primary" href="https://zenodo.org/records/20584373" target="_blank" rel="noopener">Technical report / DOI</a>
+          <a class="button secondary" href="https://github.com/mlesniak75/signature-index-artifact" target="_blank" rel="noopener">GitHub artifact</a>
           <a class="button secondary" href="assets/SI_ClickBench_100M_Event_Benchmark_Summary.pdf">100M benchmark</a>
           <a class="button secondary" href="assets/SI_AI_Infrastructure_Risk_Memory_Deck.pdf">AI infrastructure</a>
         </div>
