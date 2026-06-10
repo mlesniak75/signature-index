@@ -33,3 +33,8 @@ This version adds links to the public v1.0 technical report and reference artifa
 The public page is available at:
 
 `https://mlesniak75.github.io/signature-index/`
+
+
+## Analytics
+
+This version includes Google Analytics 4 tracking via Google tag (`G-50BJHKE7DF`) in `index.html`. It also sends a lightweight `si_link_click` event for key links such as Zenodo, the GitHub artifact, internal section anchors, and PDF material downloads.

@@ -9,6 +9,14 @@
   <meta property="og:description" content="A deterministic engine for fast, verifiable state-signature queries over industrial, operational, AI infrastructure and research data." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="style.css" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-50BJHKE7DF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-50BJHKE7DF');
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -141,7 +149,7 @@
         <div class="stat"><span>Total queries</span><strong>500,000</strong></div>
         <div class="stat"><span>Query families</span><strong>5</strong></div>
         <div class="stat"><span>Correctness mismatches</span><strong>0</strong></div>
-        <div class="stat"><span>Build time (AirMac M4, 24GB)</span><strong>~19.7 min</strong></div>
+        <div class="stat"><span>Build time</span><strong>~19.7 min</strong></div>
         <div class="stat"><span>Peak RSS</span><strong>~2.42 GB</strong></div>
       </div>
 
@@ -425,5 +433,40 @@
       <span>Exact state-signature query engine</span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      function classifyLink(link) {
+        var href = link.getAttribute('href') || '';
+        var text = (link.textContent || '').trim();
+        if (href.indexOf('zenodo.org/records/20584373') !== -1 || href.indexOf('doi.org/10.5281/zenodo.20584373') !== -1) {
+          return 'zenodo_report';
+        }
+        if (href.indexOf('github.com/mlesniak75/signature-index-artifact') !== -1) {
+          return 'github_artifact';
+        }
+        if (href.indexOf('SI_ClickBench_100M_Event_Benchmark_Summary.pdf') !== -1) {
+          return 'clickbench_summary_pdf';
+        }
+        if (href.indexOf('SI_AI_Infrastructure_Risk_Memory_Deck.pdf') !== -1) {
+          return 'ai_infrastructure_deck_pdf';
+        }
+        if (href.charAt(0) === '#') {
+          return 'internal_' + href.substring(1);
+        }
+        return 'other';
+      }
+
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('a');
+        if (!link || typeof gtag !== 'function') return;
+        gtag('event', 'si_link_click', {
+          link_category: classifyLink(link),
+          link_text: (link.textContent || '').trim(),
+          link_url: link.href
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
